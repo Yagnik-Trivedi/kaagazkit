@@ -7,7 +7,7 @@
 ## What it does
 
 - **Guides** for a new PAN card, a first passport, the scholarship registration number (OTR), and the papers for a simple income tax return. Every paper links to the official page that asks for it, and every guide shows when it was last checked.
-- **Photo and signature**: exact size in centimetres, DPI and a limit in KB.
+- **Photo and signature**: exact size in centimetres, DPI and a limit in KB. With the name and date under it, when an exam wants that.
 - **Photos to one PDF**, with a limit for each page.
 
 Everything happens on your own device. There is no account and no tracking, and the page is not allowed to send anything to another website.

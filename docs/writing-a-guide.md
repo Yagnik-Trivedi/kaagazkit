@@ -22,6 +22,7 @@ A guide is one JSON file in `guides/`. The easiest start is to copy `guides/pan-
 | `items` | The papers: `text`, an optional `note`, `source`, and `when` to show it only for some answers |
 | `file` in an item | The name of a rule in `files`; adds a link to the tool |
 | `files` | `kind: "image"` needs `widthCm`, `heightCm`, `dpi` and `maxKB`; `kind: "pdf"` needs `dpi` and `maxKBPerPage` |
+| `caption` in an image rule | `true` when the form wants the name or date printed under the photo |
 | `steps`, `warnings` | What to do next, and what often goes wrong |
 
 Add the file name, without `.json`, to `guides/index.json` and run `npm test`. It names every mistake.
