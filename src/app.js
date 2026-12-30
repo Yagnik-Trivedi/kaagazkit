@@ -116,6 +116,10 @@ function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from
   const slide = (id, words, value, min, max) => el("label", {}, words, el("input", { type: "range", id, value, min, max, step: 1, oninput: () => draw() }));
   const settings = el("div", { className: "row" }, number("w", "Width in cm", rule.widthCm, 0.5, 30), number("h", "Height in cm", rule.heightCm, 0.5, 30), number("dpi", "DPI", rule.dpi, 72, 600, 1), number("kb", "At most KB", rule.maxKB, 3, 5000, 1));
   const place = el("div", { className: "row", hidden: true }, slide("zoom", "Zoom", 100, 100, 400), slide("x", "Left or right", 50, 0, 100), slide("y", "Up or down", 50, 0, 100));
+  // Some exams want these printed under the face. In a guide, only when its rule says so.
+  const caption = el("div", { className: "row", hidden: Boolean(from) && !rule.caption },
+    el("label", {}, "Name under the photo, if the form wants it", el("input", { id: "name", maxLength: 60, autocomplete: "off" })),
+    el("label", {}, "Date the photo was taken, if the form wants it", el("input", { id: "taken", type: "date" })));
   const make = el("button", { type: "submit" }, "Make the file");
   let img;
   const v = (id) => Number($(`#${id}`).value);
@@ -129,10 +133,21 @@ function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from
     c.fillStyle = "#fff"; // a transparent PNG would turn black
     c.fillRect(0, 0, w, h);
     c.imageSmoothingQuality = "high";
-    const scale = Math.max(w / img.width, h / img.height) * (v("zoom") / 100), sw = w / scale, sh = h / scale;
-    c.drawImage(img, (img.width - sw) * (v("x") / 100), (img.height - sh) * (v("y") / 100), sw, sh, 0, 0, w, h);
+    const lines = [$("#name").value.trim(), $("#taken").value.split("-").reverse().join("-")].filter(Boolean);
+    const line = Math.round(h * 0.08), strip = lines.length ? Math.round(line * (lines.length + 0.4)) : 0, top = h - strip;
+    const scale = Math.max(w / img.width, top / img.height) * (v("zoom") / 100), sw = w / scale, sh = top / scale;
+    c.drawImage(img, (img.width - sw) * (v("x") / 100), (img.height - sh) * (v("y") / 100), sw, sh, 0, 0, w, top);
+    c.fillStyle = "#000";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    lines.forEach((words, i) => {
+      c.font = `600 ${line * 0.8}px system-ui, sans-serif`;
+      const wide = c.measureText(words).width, room = w * 0.94;
+      if (wide > room) c.font = `600 ${line * 0.8 * (room / wide)}px system-ui, sans-serif`;
+      c.fillText(words, w / 2, top + line * (i + 0.7));
+    });
   }
-  settings.oninput = draw;
+  settings.oninput = caption.oninput = draw;
   choose.onchange = async () => {
     error.textContent = "";
     try { img = choose.files[0] && await picture(choose.files[0]); place.hidden = !img; draw(); } catch (e) { img = null; error.textContent = e.message; }
@@ -150,7 +165,7 @@ function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from
         done.replaceChildren(el("p", {}, `${canvas.width} × ${canvas.height} pixels. Open it and check that it is clear.`), download(data, "image/jpeg", from ? `${from.id}-${rule.name}.jpg` : "picture.jpg"));
       } catch (x) { error.textContent = x.message; }
       make.disabled = false;
-    } }, el("label", {}, "Your picture. It stays on this device.", choose), settings, place, canvas, error, make, done));
+    } }, el("label", {}, "Your picture. It stays on this device.", choose), settings, caption, place, canvas, error, make, done));
   document.title = `${rule.label ?? "Resize a picture"} | KaagazKit`;
 }
 
