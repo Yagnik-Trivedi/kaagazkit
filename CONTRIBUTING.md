@@ -6,7 +6,7 @@ Thank you for helping. Code, design, translations, docs and testing all count. T
 
 1. Run the project on your computer, as described below.
 2. Pick an issue. `good first issue` and `Easy` are good places to begin.
-3. Comment on it and wait until you are assigned. **One issue at a time.**
+3. Comment on it and wait until you are assigned. **At most three open issues at a time, counted across all four SWoC projects.**
 4. For a `Hard` issue, post a short plan first, so that nobody builds the wrong thing.
 
 An assigned issue with no news for seven days gets a reminder, then goes back to the pool.
