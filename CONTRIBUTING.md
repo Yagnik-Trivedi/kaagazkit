@@ -56,7 +56,7 @@ Then try your change in a browser, with the keyboard only, and at the width of a
 
 ## Using AI tools
 
-They are allowed. You must understand your change, have tested it, and be able to explain it. Pull requests that are clearly generated and unread will be closed.
+They are allowed. If you use one, say so in your pull request: which tool, and for what. The template has a place for it. You must understand your change, have tested it, and be able to explain it. Pull requests that are clearly generated and unread will be closed.
 
 ## Licence
 
