@@ -1,0 +1,26 @@
+{
+  "title": "Apply for an income certificate in Maharashtra",
+  "summary": "Prepare your documents for the Maharashtra Revenue Department's income certificate service.",
+  "official": { "name": "Aaple Sarkar", "url": "https://aaplesarkar.mahaonline.gov.in/en/" },
+  "checked": "2026-12-30",
+  "questions": [
+    { "id": "minor", "ask": "Is the applicant a minor?", "options": { "yes": "Yes", "no": "No" } },
+    { "id": "medical", "ask": "Is the certificate for a medical facility?", "options": { "yes": "Yes", "no": "No" } }
+  ],
+  "items": [
+    { "text": "One proof of identity", "note": "Examples include a PAN card, passport, voter ID or driving licence. The official checklist lists more options.", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" },
+    { "text": "One proof of address", "note": "Examples include a ration card, electricity bill, water bill or property tax receipt.", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" },
+    { "text": "One proof of age for the minor", "note": "For example, a birth certificate or school leaving certificate.", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf", "when": { "minor": "yes" } },
+    { "text": "A certificate from a health or medical officer", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf", "when": { "medical": "yes" } },
+    { "text": "A self-declaration", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" },
+    { "text": "An additional supporting document", "note": "The department lists an extra document as mandatory without naming it. Check which document to use with the Revenue Department.", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" }
+  ],
+  "steps": [
+    "Register or sign in on Aaple Sarkar.",
+    "Choose Revenue Department, then Revenue Services and Income Certificate.",
+    "Check the document list. Choose the income year and enter the applicant, family and income details.",
+    "Review the declaration and submit the application. Upload the documents and pay the service fee on the portal.",
+    "If the clerk requests corrections, follow the remarks and resubmit."
+  ],
+  "files": {}
+}
