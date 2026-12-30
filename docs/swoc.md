@@ -19,7 +19,7 @@ Two merged pull requests earn the certificate. Issues for the programme also car
 
 1. Register on [swoc.in](https://www.swoc.in/) and join its Discord.
 2. Run the project on your computer, with the steps in [CONTRIBUTING.md](../CONTRIBUTING.md).
-3. Comment on one issue, wait to be assigned, then open a pull request.
+3. Comment on an issue, wait to be assigned, then open a pull request.
 
 **Fair play**
 
