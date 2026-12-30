@@ -16,10 +16,10 @@
     { "text": "An additional supporting document", "note": "The department lists an extra document as mandatory without naming it. Check which document to use with the Revenue Department.", "source": "https://aaplesarkar.mahaonline.gov.in/pdf/Fees%2C%20Procedure%2C%20Checklist_Income%20Certificate.pdf" }
   ],
   "steps": [
-    "Register or sign in on Aaple Sarkar.",
+    "Sign in to Aaple Sarkar. If you need to register, upload your photo, proof of identity and proof of address during registration.",
     "Choose Revenue Department, then Revenue Services and Income Certificate.",
     "Check the document list. Choose the income year and enter the applicant, family and income details.",
-    "Review the declaration and submit the application. Upload the documents and pay the service fee on the portal.",
+    "Review the declaration and submit the application. Upload the documents and pay the ₹20 service fee on the portal. The department lists a processing time of 15 days.",
     "If the clerk requests corrections, follow the remarks and resubmit."
   ],
   "files": {}
