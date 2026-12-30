@@ -14,13 +14,14 @@
     { "text": "AIS and Form 26AS, downloaded from the e-Filing portal", "note": "Compare the tax shown there with your own papers. If they differ, ask your employer or bank.", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ" },
     { "text": "Bank statements and interest certificates", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-1-sahaj-online" },
     { "text": "Rent receipts and the rental agreement", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-1-sahaj-online", "when": { "rent": "yes" } },
-    { "text": "Housing loan interest certificate", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-1-sahaj-online", "when": { "loan": "yes" } }
+    { "text": "Housing loan interest certificate", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/file-itr-1-sahaj-online", "when": { "loan": "yes" } },
+    { "text": "Receipts for donations, investments and insurance premiums, if you want to claim them", "source": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ" }
   ],
   "steps": [
     "Check that ITR-1 is the right form. It is for residents with a total income up to ₹50 lakh from certain sources. The portal's \"Help me decide which ITR form to file\" asks you the questions.",
     "File on the official portal. Do not attach these papers to the return; keep them safe.",
     "Not sure? A chartered accountant can help. So can the helpline on the portal."
   ],
-  "warnings": ["This page is for assessment year 2026-27. Forms and rules change every year.", "Do not use ITR-1 if you have business income or are a company director."],
+  "warnings": ["This page is for assessment year 2026-27. Forms and rules change every year.", "Do not use ITR-1 if you have business income, short-term capital gains, foreign income or assets, unlisted shares or losses to carry forward, or if you are a company director. This is not the full list; check the official page."],
   "files": {}
 }

@@ -21,7 +21,7 @@
   ],
   "warnings": ["If you already have a PAN, do not apply for another. Use the form for changes or corrections."],
   "files": {
-    "photo": { "label": "PAN photo (Protean)", "kind": "image", "widthCm": 2.5, "heightCm": 3.5, "dpi": 200, "maxKB": 20, "note": "Another Protean page allows up to 50 KB. A file under 20 KB fits both." },
+    "photo": { "label": "PAN photo (Protean)", "kind": "image", "widthCm": 2.5, "heightCm": 3.5, "dpi": 200, "maxKB": 20, "note": "This limit is from Protean's page for applications signed with a digital signature. Another Protean page allows up to 50 KB. A file under 20 KB fits both." },
     "signature": { "label": "PAN signature (Protean)", "kind": "image", "widthCm": 4.5, "heightCm": 2, "dpi": 200, "maxKB": 10 },
     "documents": { "label": "PAN documents (Protean)", "kind": "pdf", "dpi": 200, "maxKBPerPage": 300, "grey": true }
   }
