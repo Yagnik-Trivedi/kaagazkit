@@ -51,8 +51,15 @@ async function home() {
   document.title = "KaagazKit";
 }
 
+// Only on this device. Private windows and strict settings may refuse; the page then works without it.
+const kept = (id) => { try { return JSON.parse(localStorage.getItem(`kaagazkit:${id}`)) ?? {}; } catch { return {}; } };
+const keep = (id, what) => { try { what ? localStorage.setItem(`kaagazkit:${id}`, JSON.stringify(what)) : localStorage.removeItem(`kaagazkit:${id}`); } catch { /* not kept */ } };
+
 function guide(g) {
-  const answers = {}, ticked = new Set();
+  const before = kept(g.id), ticked = new Set(before.ticked);
+  // a guide can change: drop answers it no longer offers
+  const answers = Object.fromEntries((g.questions ?? []).map((q) => [q.id, before.answers?.[q.id]]).filter(([id, a]) => g.questions.find((q) => q.id === id).options[a]));
+  const save = () => keep(g.id, { answers, ticked: [...ticked] });
   const list = el("ol", { className: "papers" }), count = el("p", { className: "count", role: "status" });
   const draw = () => {
     const waiting = (g.questions ?? []).filter((q) => !answers[q.id]);
@@ -65,7 +72,7 @@ function guide(g) {
     const tell = () => (count.textContent = `${mine.filter((i) => ticked.has(i.text)).length} of ${mine.length} ready`);
     list.replaceChildren(...mine.map((i) => {
       const file = i.file && g.files[i.file];
-      return el("li", {}, el("label", {}, el("input", { type: "checkbox", checked: ticked.has(i.text), onchange: (e) => { ticked[e.target.checked ? "add" : "delete"](i.text); tell(); } }), el("span", {}, i.text)),
+      return el("li", {}, el("label", {}, el("input", { type: "checkbox", checked: ticked.has(i.text), onchange: (e) => { ticked[e.target.checked ? "add" : "delete"](i.text); save(); tell(); } }), el("span", {}, i.text)),
         i.note && el("p", {}, i.note),
         file && el("p", {}, `${limits(file)} `, el("a", { href: `#${g.id}/${i.file}` }, "Make this file")),
         el("p", { className: "source" }, out("Official source", i.source)));
@@ -77,8 +84,10 @@ function guide(g) {
     isOld(g.checked) && el("p", { className: "warn" }, "This was checked a long time ago. Compare it with the official website first."),
     ...(g.warnings ?? []).map((w) => el("p", { className: "warn" }, w)),
     ...(g.questions ?? []).map((q) => el("fieldset", {}, el("legend", {}, q.ask),
-      ...Object.entries(q.options).map(([v, words]) => el("label", { className: "choice" }, el("input", { type: "radio", name: q.id, value: v, onchange: () => { answers[q.id] = v; draw(); } }), words)))),
-    el("h2", {}, "Your papers"), count, list, el("button", { type: "button", className: "print", onclick: () => print() }, "Print this list"),
+      ...Object.entries(q.options).map(([v, words]) => el("label", { className: "choice" }, el("input", { type: "radio", name: q.id, value: v, checked: answers[q.id] === v, onchange: () => { answers[q.id] = v; save(); draw(); } }), words)))),
+    el("h2", {}, "Your papers"), count, list, el("button", { type: "button", className: "print", onclick: () => print() }, "Print this list"), " ",
+    el("button", { type: "button", className: "print", onclick: () => { keep(g.id); guide(g); say("Cleared"); } }, "Clear my answers"),
+    el("p", { className: "source" }, "Your answers and ticks are kept on this device only. Clear them if others use it too."),
     el("h2", {}, "Then"), el("ol", {}, ...g.steps.map((s) => el("li", {}, s))),
     el("p", {}, el("a", { className: "button", href: g.official.url, target: "_blank", rel: "noopener noreferrer" }, `Go to ${g.official.name}`)),
     el("p", { className: "source" }, "Never give your password or a one-time code to anyone, and check that the address is the official one."));
