@@ -12,7 +12,7 @@ function el(tag, props = {}, ...children) {
   return e;
 }
 const out = (words, href) => el("a", { href, target: "_blank", rel: "noopener noreferrer" }, words);
-const day = (iso) => new Date(iso).toLocaleDateString(language === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+const day = (iso) => new Date(iso).toLocaleDateString(language === "en" ? "en-IN" : language, { day: "numeric", month: "long", year: "numeric" });
 
 // replaceChildren writes "undefined" and "false" as words, so leave those out
 const show = (...parts) => main.replaceChildren(...parts.filter(Boolean));
@@ -23,46 +23,66 @@ async function json(path) {
   return r.json();
 }
 
-// Internationalisation: English remains the source of truth. Missing Hindi
-// entries fall back to the original English string.
-let language = (() => {
-  try { return localStorage.getItem("kaagazkit:language") === "hi" ? "hi" : "en"; }
-  catch { return "en"; }
-})();
+// Internationalisation. English is the source of truth and lives in the markup
+// and in this file, so the app always works with no translation at all. Every
+// other language is one JSON file in lang/ named after its code, plus one line
+// in lang/index.json, so adding a language needs no code change.
+// A string with no translation falls back to the English one.
+let language = "en";
+let languages = [{ code: "en", name: "English" }];
 let translations = {};
 
-const t = (words) => language === "hi" ? (translations[words] ?? words) : words;
+const t = (words) => language === "en" ? words : (translations[words] ?? words);
+
+const chosen = (() => {
+  try { return localStorage.getItem("kaagazkit:language"); } catch { return null; }
+})();
+
+async function loadLanguages() {
+  try {
+    const listed = await json("lang/index.json");
+    if (Array.isArray(listed)) {
+      languages = listed.filter((l) => l && typeof l.code === "string" && typeof l.name === "string" && /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/i.test(l.code));
+    }
+  } catch { /* English on its own is still a working app. */ }
+  if (!languages.some((l) => l.code === "en")) languages.unshift({ code: "en", name: "English" });
+  // Their last choice wins, otherwise the language their browser asks for.
+  const saved = chosen && languages.find((l) => String(chosen).toLowerCase() === l.code.toLowerCase());
+  const asked = (navigator.languages ?? [navigator.language ?? ""]).filter(Boolean).map((w) => String(w).toLowerCase());
+  const match = saved ?? languages.find((l) => asked.some((w) => w === l.code.toLowerCase() || w.startsWith(`${l.code.toLowerCase()}-`)));
+  language = match ? match.code : "en";
+}
 
 async function loadTranslations() {
-  if (language !== "hi") {
+  if (language === "en") {
     translations = {};
     return;
   }
   try {
-    translations = await json("lang/hi.json");
-    if (!translations || Array.isArray(translations) || typeof translations !== "object") {
-      translations = {};
-    }
+    const loaded = await json(`lang/${language}.json`);
+    translations = loaded && typeof loaded === "object" && !Array.isArray(loaded) ? loaded : {};
   } catch {
-    // A missing translation file must never prevent the English app working.
+    // A missing or broken translation file must never stop the English app working.
     translations = {};
   }
 }
 
 function languagePicker() {
+  if (languages.length < 2) return;
   const select = el("select", {
     id: "language",
-    "aria-label": t("Language"),
     onchange: async (event) => {
-      language = event.target.value === "hi" ? "hi" : "en";
+      language = languages.some((l) => l.code === event.target.value) ? event.target.value : "en";
       try { localStorage.setItem("kaagazkit:language", language); } catch { /* not kept */ }
       await loadTranslations();
+      select.setAttribute("aria-label", t("Language"));
       translateStaticContent();
       document.documentElement.lang = language;
       await route();
     }
-  }, el("option", { value: "en" }, "English"), el("option", { value: "hi" }, "हिन्दी"));
+  }, ...languages.map((l) => el("option", { value: l.code }, l.name)));
   select.value = language;
+  select.setAttribute("aria-label", t("Language"));
   const host = $("header") ?? document.body;
   if (!$("#language")) host.append(
   el("label", { className: "language-picker" },
@@ -87,7 +107,7 @@ const load = async (id) => {
 
 async function home() {
   const guides = await Promise.all((await json("guides/index.json")).map(load));
-  const find = el("input", { type: "search", id: "find", placeholder: "PAN, passport, scholarship…" });
+  const find = el("input", { type: "search", id: "find", placeholder: t("PAN, passport, scholarship…") });
   const list = el("ul", { className: "guides" });
   const draw = () => {
     const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -150,7 +170,7 @@ function guide(g) {
     el("h2", {}, t("Then")), el("ol", {}, ...g.steps.map((s) => el("li", {}, t(s)))),
     el("p", {}, el("a", { className: "button", href: g.official.url, target: "_blank", rel: "noopener noreferrer" }, t("Go to {name}").replace("{name}", g.official.name))),
     el("p", { className: "source" }, t("Never give your password or a one-time code to anyone, and check that the address is the official one.")));
-  document.title = `${g.title} | KaagazKit`;
+  document.title = `${t(g.title)} | KaagazKit`;
   draw();
 }
 
@@ -158,9 +178,9 @@ const limits = (f) => f.kind === "image"
   ? t("JPEG, {height} cm high, {width} cm wide, {dpi} DPI, at most {kb} KB.").replace("{height}", f.heightCm).replace("{width}", f.widthCm).replace("{dpi}", f.dpi).replace("{kb}", f.maxKB)
   : t("PDF, {dpi} DPI, at most {kb} KB for each page{grey}.").replace("{dpi}", f.dpi).replace("{kb}", f.maxKBPerPage).replace("{grey}", f.grey ? t(", black and white") : "");
 const number = (id, words, value, min, max, step = "any") => el("label", {}, words, el("input", { type: "number", id, value, min, max, step, required: true }));
-const bytes = (canvas, quality) => new Promise((ok, no) => canvas.toBlob((b) => b ? b.arrayBuffer().then((a) => ok(new Uint8Array(a)), no) : no(new Error("The picture could not be saved.")), "image/jpeg", quality));
+const bytes = (canvas, quality) => new Promise((ok, no) => canvas.toBlob((b) => b ? b.arrayBuffer().then((a) => ok(new Uint8Array(a)), no) : no(new Error(t("The picture could not be saved."))), "image/jpeg", quality));
 const picture = async (file) => {
-  try { return await createImageBitmap(file); } catch { throw new Error(`${file.name} is not a picture this browser can open. Try a JPG or PNG.`); }
+  try { return await createImageBitmap(file); } catch { throw new Error(t("{name} is not a picture this browser can open. Try a JPG or PNG.").replace("{name}", file.name)); }
 };
 let link;
 function download(data, type, name) {
@@ -168,7 +188,7 @@ function download(data, type, name) {
   link = URL.createObjectURL(new Blob([data], { type }));
   return el("a", { className: "button", href: link, download: name }, t("Save {name} ({size} KB)").replace("{name}", name).replace("{size}", Math.ceil(data.length / 1000)));
 }
-const back = (from) => el("p", {}, el("a", { href: from ? `#${from.id}` : "#" }, from ? `Back to "${from.title}"` : t("All guides")));
+const back = (from) => el("p", {}, el("a", { href: from ? `#${from.id}` : "#" }, from ? t('Back to "{title}"').replace("{title}", t(from.title)) : t("All guides")));
 
 function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from) {
   const error = el("p", { className: "error", role: "alert" }), done = el("div", { ariaLive: "polite" });
@@ -213,7 +233,8 @@ function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from
     error.textContent = "";
     try { img = choose.files[0] && await picture(choose.files[0]); place.hidden = !img; draw(); } catch (e) { img = null; error.textContent = e.message; }
   };
-  show(back(from), el("h1", {}, rule.label ?? t("Resize a photo or signature")),
+  const title = rule.label ? t(rule.label) : t("Resize a photo or signature");
+  show(back(from), el("h1", {}, title),
     rule.label && el("p", { className: "lead" }, limits(rule)), rule.note && el("p", {}, t(rule.note)),
     el("form", { onsubmit: async (e) => {
       e.preventDefault();
@@ -227,7 +248,7 @@ function photo(rule = { widthCm: 3.5, heightCm: 4.5, dpi: 200, maxKB: 50 }, from
       } catch (x) { error.textContent = x.message; }
       make.disabled = false;
     } }, el("label", {}, t("Your picture. It stays on this device."), choose), settings, caption, place, canvas, error, make, done));
-  document.title = `${rule.label ?? "Resize a picture"} | KaagazKit`;
+  document.title = `${title} | KaagazKit`;
 }
 
 function documents(rule = { dpi: 200, maxKBPerPage: 300, grey: false }, from) {
@@ -235,7 +256,8 @@ function documents(rule = { dpi: 200, maxKBPerPage: 300, grey: false }, from) {
   const choose = el("input", { type: "file", id: "file", accept: "image/*", multiple: true, onchange: () => done.replaceChildren() });
   const grey = el("input", { type: "checkbox", id: "grey", checked: Boolean(rule.grey) });
   const make = el("button", { type: "submit" }, t("Make the PDF"));
-  show(back(from), el("h1", {}, rule.label ?? t("Turn photos into one PDF")), rule.label && el("p", { className: "lead" }, limits(rule)),
+  const title = rule.label ? t(rule.label) : t("Turn photos into one PDF");
+  show(back(from), el("h1", {}, title), rule.label && el("p", { className: "lead" }, limits(rule)),
     el("form", { onsubmit: async (e) => {
       e.preventDefault();
       error.textContent = "";
@@ -254,7 +276,7 @@ function documents(rule = { dpi: 200, maxKBPerPage: 300, grey: false }, from) {
           const s = Math.min(w / img.width, h / img.height);
           c.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
           const jpeg = await fit((q) => bytes(canvas, q), max - 1500); // room for the PDF around it
-          if (!jpeg) throw new Error(`${f.name} cannot be made that small and still be readable.`);
+          if (!jpeg) throw new Error(t("{name} cannot be made that small and still be readable.").replace("{name}", f.name));
           pages.push({ jpeg, width: w, height: h });
         }
         done.replaceChildren(el("p", {}, t("{count} page(s), A4. Open it and check that every word can be read.").replace("{count}", pages.length)), download(pdf(pages, dpi), "application/pdf", from ? `${from.id}-${rule.name}.pdf` : "documents.pdf"));
@@ -263,7 +285,7 @@ function documents(rule = { dpi: 200, maxKBPerPage: 300, grey: false }, from) {
     } }, el("label", {}, t("Pictures of the pages, in order. They stay on this device."), choose),
     el("div", { className: "row" }, number("dpi", t("DPI"), rule.dpi, 72, 300, 1), number("kb", t("At most KB for each page"), rule.maxKBPerPage, 20, 5000, 1)),
     el("label", { className: "choice" }, grey, t("Without colour")), error, make, done));
-  document.title = `${rule.label ?? "Photos to PDF"} | KaagazKit`;
+  document.title = `${title} | KaagazKit`;
 }
 
 async function route() {
@@ -284,9 +306,10 @@ async function route() {
   scrollTo(0, 0);
 }
 async function start() {
-  languagePicker();
-  document.documentElement.lang = language;
+  await loadLanguages();
   await loadTranslations();
+  document.documentElement.lang = language;
+  languagePicker();
   translateStaticContent();
   await route();
 }

@@ -57,8 +57,7 @@
   "Checked on {date} against the official pages.": "आधिकारिक पेजों से {date} को जाँच की गई।",
   "This was checked a long time ago. Compare it with the official website first.": "इसकी जाँच काफ़ी समय पहले हुई थी। पहले आधिकारिक वेबसाइट से मिलान करें।",
   "Save {name} ({size} KB)": "{name} सेव करें ({size} KB)",
-  "PDF, {dpi} DPI, at most {max} KB for each page": "PDF, {dpi} DPI, हर पेज के लिए अधिकतम {max} KB",
-  "JPEG, {height} cm high, {width} cm wide, {dpi} DPI, at most {max} KB.": "JPEG, ऊँचाई {height} सेमी, चौड़ाई {width} सेमी, {dpi} DPI, अधिकतम {max} KB।",
+  "JPEG, {height} cm high, {width} cm wide, {dpi} DPI, at most {kb} KB.": "JPEG, ऊँचाई {height} सेमी, चौड़ाई {width} सेमी, {dpi} DPI, अधिकतम {kb} KB।",
   "Before 1 October 2023": "1 अक्टूबर 2023 से पहले",
   "On or after 1 October 2023": "1 अक्टूबर 2023 को या उसके बाद",
   "Yes": "हाँ",
@@ -134,5 +133,15 @@
   "This page is for assessment year 2026-27. Forms and rules change every year.": "यह पेज आकलन वर्ष 2026-27 के लिए है। फ़ॉर्म और नियम हर साल बदलते हैं।",
   "Do not use ITR-1 if you have business income, short-term capital gains, foreign income or assets, unlisted shares or losses to carry forward, or if you are a company director. This is not the full list; check the official page.": "यदि आपकी व्यावसायिक आय, अल्पकालिक पूँजीगत लाभ, विदेशी आय या संपत्ति, गैर-सूचीबद्ध शेयर या आगे ले जाने वाला घाटा है, या आप कंपनी के निदेशक हैं, तो ITR-1 का उपयोग न करें। यह पूरी सूची नहीं है; आधिकारिक पेज देखें।",
   "Cleared": "जवाब मिटा दिए गए",
-  ", black and white": ", श्वेत-श्याम"
+  ", black and white": ", श्वेत-श्याम",
+  "PDF, {dpi} DPI, at most {kb} KB for each page{grey}.": "PDF, {dpi} DPI, हर पेज के लिए अधिकतम {kb} KB{grey}।",
+  "Go to {name}": "{name} पर जाएँ",
+  "It cannot be made that small at this size and still be readable. Check the limit, or lower the DPI if the form allows it.": "इतने छोटे आकार में यह बनाया नहीं जा सकता और पढ़ने लायक भी नहीं रहेगा। सीमा जाँचें, या अगर फ़ॉर्म में इजाज़त हो तो DPI कम करें।",
+  "{count} page(s), A4. Open it and check that every word can be read.": "{count} पेज, A4। फ़ाइल खोलकर जाँचें कि हर शब्द पढ़ा जा सकता है।",
+  "{width} × {height} pixels. Open it and check that it is clear.": "{width} × {height} पिक्सेल। फ़ाइल खोलकर जाँचें कि वह साफ़ दिखाई दे रही है।",
+  "{name} is not a picture this browser can open. Try a JPG or PNG.": "{name} ऐसी तस्वीर है जो यह ब्राउज़र नहीं खोल सकता। JPG या PNG आज़माएँ।",
+  "{name} cannot be made that small and still be readable.": "{name} इतनी छोटी नहीं बनाई जा सकती कि पढ़ी भी जा सके।",
+  "There is no such guide.": "ऐसी कोई गाइड नहीं है।",
+  "This limit is from Protean's page for applications signed with a digital signature. Another Protean page allows up to 50 KB. A file under 20 KB fits both.": "यह सीमा Protean के उस पेज से है जो डिजिटल सिग्नेचर से भरे आवेदनों के लिए है। Protean के दूसरे पेज पर 50 KB तक की इजाज़त है। 20 KB से छोटी फ़ाइल दोनों में फ़िट हो जाती है।",
+  "PAN, passport, scholarship…": "PAN, पासपोर्ट, छात्रवृत्ति…"
 }
