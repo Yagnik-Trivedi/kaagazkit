@@ -1,5 +1,22 @@
 // The parts without a page: they run in the browser and in the tests.
 
+/** Translate a source string, falling back to English when it is missing. */
+export const createTranslator = (language, translations = {}) =>
+  (words) => language === "en" ? words : (translations[words] ?? words);
+
+/** Respect the browser's language preference order, not the app's language list order. */
+export function preferredLanguage(languages, requested) {
+  for (const preference of requested) {
+    const wanted = String(preference).toLowerCase();
+    const match = languages.find(({ code }) => {
+      const available = code.toLowerCase();
+      return wanted === available || wanted.startsWith(`${available}-`);
+    });
+    if (match) return match;
+  }
+  return languages.find(({ code }) => code.toLowerCase() === "en") ?? languages[0];
+}
+
 export const pixels = (cm, dpi) => Math.round((cm / 2.54) * dpi);
 
 /** Which items of a guide apply to these answers. */
@@ -98,18 +115,20 @@ export const OLD_AFTER_DAYS = 180;
 export const isOld = (checked, today = new Date()) => (today - new Date(checked)) / 86400000 > OLD_AFTER_DAYS;
 
 /** Keep guide order within each group while putting title matches first. */
-export function searchGuides(guides, query) {
+export function searchGuides(guides, query, translate = (text) => text) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = (text) => words.every((word) => text.includes(word));
   const titles = [];
   const other = [];
   for (const guide of guides) {
-    if (matches(guide.title.toLowerCase())) {
+    const title = translate(guide.title);
+    const summary = translate(guide.summary);
+    if (matches(title.toLowerCase())) {
       titles.push(guide);
       continue;
     }
-    const papers = guide.items.map((item) => [item.text, item.note].join(" "));
-    if (matches([guide.title, guide.summary, ...papers].join(" ").toLowerCase())) other.push(guide);
+    const papers = guide.items.map((item) => [translate(item.text), translate(item.note ?? "")].join(" "));
+    if (matches([title, summary, ...papers].join(" ").toLowerCase())) other.push(guide);
   }
   return titles.concat(other);
 }

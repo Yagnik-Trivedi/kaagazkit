@@ -95,7 +95,7 @@
   "This is the usual proof for a Non-ECR passport.": "यह Non-ECR पासपोर्ट के लिए आम तौर पर इस्तेमाल होने वाला प्रमाण है।",
   "Check whether another Non-ECR reason fits you": "जाँचें कि क्या Non-ECR का कोई दूसरा कारण आप पर लागू होता है",
   "For example age above 50 or being an income tax payer. Without one, the passport is marked ECR.": "उदाहरण के लिए 50 वर्ष से अधिक उम्र या आयकरदाता होना। इनमें से कोई कारण न होने पर पासपोर्ट पर ECR अंकित होता है।",
-  "The originals, and photocopies you have signed yourself": "मूल दस्तावेज़ और आपके स्वयं हस्ताक्षर किए हुए फ़ोटोकॉपी",
+  "The originals, and photocopies you have signed yourself": "मूल दस्तावेज़ और आपके हस्ताक्षर की हुई फ़ोटोकॉपी",
   "Open the Document Advisor on the Passport Seva website and compare its list with this one. If they differ, follow the website.": "Passport Seva वेबसाइट पर Document Advisor खोलें और उसकी सूची से इसका मिलान करें। अंतर होने पर वेबसाइट की सूची मानें।",
   "Fill in the form there, pay, and book your appointment.": "वहाँ फ़ॉर्म भरें, भुगतान करें और अपॉइंटमेंट बुक करें।",
   "Take the originals and the signed copies with you. The passport office makes the final decision.": "मूल दस्तावेज़ और हस्ताक्षर की हुई प्रतियाँ साथ ले जाएँ। अंतिम निर्णय पासपोर्ट कार्यालय करता है।",
@@ -136,12 +136,13 @@
   ", black and white": ", श्वेत-श्याम",
   "PDF, {dpi} DPI, at most {kb} KB for each page{grey}.": "PDF, {dpi} DPI, हर पेज के लिए अधिकतम {kb} KB{grey}।",
   "Go to {name}": "{name} पर जाएँ",
-  "It cannot be made that small at this size and still be readable. Check the limit, or lower the DPI if the form allows it.": "इतने छोटे आकार में यह बनाया नहीं जा सकता और पढ़ने लायक भी नहीं रहेगा। सीमा जाँचें, या अगर फ़ॉर्म में इजाज़त हो तो DPI कम करें।",
-  "{count} page(s), A4. Open it and check that every word can be read.": "{count} पेज, A4। फ़ाइल खोलकर जाँचें कि हर शब्द पढ़ा जा सकता है।",
+  "It cannot be made that small at this size and still be readable. Check the limit, or lower the DPI if the form allows it.": "इस आकार में इसे इतना छोटा नहीं किया जा सकता कि यह पढ़ने योग्य भी रहे। सीमा जाँचें, या फ़ॉर्म अनुमति देता हो तो DPI कम करें।",
   "{width} × {height} pixels. Open it and check that it is clear.": "{width} × {height} पिक्सेल। फ़ाइल खोलकर जाँचें कि वह साफ़ दिखाई दे रही है।",
   "{name} is not a picture this browser can open. Try a JPG or PNG.": "{name} ऐसी तस्वीर है जो यह ब्राउज़र नहीं खोल सकता। JPG या PNG आज़माएँ।",
   "{name} cannot be made that small and still be readable.": "{name} इतनी छोटी नहीं बनाई जा सकती कि पढ़ी भी जा सके।",
   "There is no such guide.": "ऐसी कोई गाइड नहीं है।",
   "This limit is from Protean's page for applications signed with a digital signature. Another Protean page allows up to 50 KB. A file under 20 KB fits both.": "यह सीमा Protean के उस पेज से है जो डिजिटल सिग्नेचर से भरे आवेदनों के लिए है। Protean के दूसरे पेज पर 50 KB तक की इजाज़त है। 20 KB से छोटी फ़ाइल दोनों में फ़िट हो जाती है।",
-  "PAN, passport, scholarship…": "PAN, पासपोर्ट, छात्रवृत्ति…"
+  "PAN, passport, scholarship…": "PAN, पासपोर्ट, छात्रवृत्ति…",
+  "1 page, A4. Open it and check that every word can be read.": "1 पेज, A4। फ़ाइल खोलकर जाँचें कि हर शब्द पढ़ा जा सकता है।",
+  "{count} pages, A4. Open it and check that every word can be read.": "{count} पेज, A4। फ़ाइल खोलकर जाँचें कि हर शब्द पढ़ा जा सकता है।"
 }

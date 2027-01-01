@@ -12,13 +12,13 @@ header p { margin: 0; font-size: 16px; color: var(--soft); }
   align-items: center;
   gap: 8px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .language-picker select {
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 10px;
   font: inherit;
   color: var(--ink);
@@ -77,4 +77,4 @@ button, .button { display: inline-block; min-height: 48px; font: inherit; font-w
 button:disabled { opacity: .6; }
 canvas { display: block; max-width: min(100%, 320px); height: auto; border: 1px solid var(--rule); }
 canvas[width="1"] { display: none; }
-@media print { header p, footer, .print, .button, .skip, fieldset { display: none; } }
+@media print { header p, footer, .print, .button, .skip, .language-picker, fieldset { display: none; } }

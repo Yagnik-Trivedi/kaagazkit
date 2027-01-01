@@ -1,4 +1,4 @@
-import { applies, fit, isOld, pdf, pixels, problems, searchGuides, setDpi } from "./lib.js";
+import { applies, createTranslator, fit, isOld, pdf, pixels, preferredLanguage, problems, searchGuides, setDpi } from "./lib.js";
 
 const $ = (s, at = document) => at.querySelector(s);
 const main = $("#main");
@@ -32,7 +32,7 @@ let language = "en";
 let languages = [{ code: "en", name: "English" }];
 let translations = {};
 
-const t = (words) => language === "en" ? words : (translations[words] ?? words);
+let t = createTranslator(language, translations);
 
 const chosen = (() => {
   try { return localStorage.getItem("kaagazkit:language"); } catch { return null; }
@@ -48,13 +48,14 @@ async function loadLanguages() {
   if (!languages.some((l) => l.code === "en")) languages.unshift({ code: "en", name: "English" });
   // Their last choice wins, otherwise the language their browser asks for.
   const saved = chosen && languages.find((l) => String(chosen).toLowerCase() === l.code.toLowerCase());
-  const asked = (navigator.languages ?? [navigator.language ?? ""]).filter(Boolean).map((w) => String(w).toLowerCase());
-  const match = saved ?? languages.find((l) => asked.some((w) => w === l.code.toLowerCase() || w.startsWith(`${l.code.toLowerCase()}-`)));
-  language = match ? match.code : "en";
+  const asked = (navigator.languages?.length ? navigator.languages : [navigator.language ?? ""]).filter(Boolean);
+  const match = saved ?? preferredLanguage(languages, asked);
+  language = match?.code ?? "en";
 }
 async function loadTranslations() {
   if (language === "en") {
     translations = {};
+    t = createTranslator(language, translations);
     return;
   }
   try {
@@ -64,6 +65,7 @@ async function loadTranslations() {
     // A missing or broken translation file must never stop the English app working.
     translations = {};
   }
+  t = createTranslator(language, translations);
 }
 
 function languagePicker() {
@@ -109,7 +111,7 @@ async function home() {
   const find = el("input", { type: "search", id: "find", placeholder: t("PAN, passport, scholarship…") });
   const list = el("ul", { className: "guides" });
   const draw = () => {
-    const hits = searchGuides(guides, find.value);
+    const hits = searchGuides(guides, find.value, t);
     list.replaceChildren(...hits.map((g) => el("li", {}, el("a", { href: `#${g.id}` }, el("b", {}, t(g.title)), el("span", {}, t(g.summary))))));
     if (!hits.length) list.append(el("li", {}, t("No guide for that yet.")));
     say(t("{count} guides").replace("{count}", hits.length));  
@@ -276,7 +278,7 @@ function documents(rule = { dpi: 200, maxKBPerPage: 300, grey: false }, from) {
           if (!jpeg) throw new Error(t("{name} cannot be made that small and still be readable.").replace("{name}", f.name));
           pages.push({ jpeg, width: w, height: h });
         }
-        done.replaceChildren(el("p", {}, t("{count} page(s), A4. Open it and check that every word can be read.").replace("{count}", pages.length)), download(pdf(pages, dpi), "application/pdf", from ? `${from.id}-${rule.name}.pdf` : "documents.pdf"));
+        done.replaceChildren(el("p", {}, t(pages.length === 1 ? "1 page, A4. Open it and check that every word can be read." : "{count} pages, A4. Open it and check that every word can be read.").replace("{count}", pages.length)), download(pdf(pages, dpi), "application/pdf", from ? `${from.id}-${rule.name}.pdf` : "documents.pdf"));
       } catch (x) { error.textContent = x.message; }
       make.disabled = false;
     } }, el("label", {}, t("Pictures of the pages, in order. They stay on this device."), choose),
