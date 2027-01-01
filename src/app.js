@@ -1,4 +1,4 @@
-import { applies, fit, isOld, pdf, pixels, problems, setDpi } from "./lib.js";
+import { applies, fit, isOld, pdf, pixels, problems, searchGuides, setDpi } from "./lib.js";
 
 const $ = (s, at = document) => at.querySelector(s);
 const main = $("#main");
@@ -34,8 +34,7 @@ async function home() {
   const find = el("input", { type: "search", id: "find", placeholder: "PAN, passport, scholarship…" });
   const list = el("ul", { className: "guides" });
   const draw = () => {
-    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = guides.filter((g) => words.every((w) => `${g.title} ${g.summary}`.toLowerCase().includes(w)));
+    const hits = searchGuides(guides, find.value);
     list.replaceChildren(...hits.map((g) => el("li", {}, el("a", { href: `#${g.id}` }, el("b", {}, g.title), el("span", {}, g.summary)))));
     if (!hits.length) list.append(el("li", {}, "No guide for that yet."));
     say(`${hits.length} guides`);
