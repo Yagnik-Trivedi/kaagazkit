@@ -1,4 +1,4 @@
-import { applies, fit, isOld, pdf, pixels, problems, setDpi } from "./lib.js";
+import { applies, fit, isOld, pdf, pixels, problems, searchGuides, setDpi } from "./lib.js";
 
 const $ = (s, at = document) => at.querySelector(s);
 const main = $("#main");
@@ -52,7 +52,6 @@ async function loadLanguages() {
   const match = saved ?? languages.find((l) => asked.some((w) => w === l.code.toLowerCase() || w.startsWith(`${l.code.toLowerCase()}-`)));
   language = match ? match.code : "en";
 }
-
 async function loadTranslations() {
   if (language === "en") {
     translations = {};
@@ -85,11 +84,11 @@ function languagePicker() {
   select.setAttribute("aria-label", t("Language"));
   const host = $("header") ?? document.body;
   if (!$("#language")) host.append(
-  el("label", { className: "language-picker" },
-    el("span", { "data-i18n": "Language" }, t("Language")),
-    select
-  )
-);
+    el("label", { className: "language-picker" },
+      el("span", { "data-i18n": "Language" }, t("Language")),
+      select
+    )
+  );
 }
 function translateStaticContent() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -110,13 +109,11 @@ async function home() {
   const find = el("input", { type: "search", id: "find", placeholder: t("PAN, passport, scholarship…") });
   const list = el("ul", { className: "guides" });
   const draw = () => {
-    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = guides.filter((g) => words.every((w) =>
-      `${g.title} ${g.summary} ${t(g.title)} ${t(g.summary)}`.toLowerCase().includes(w)));
+    const hits = searchGuides(guides, find.value);
     list.replaceChildren(...hits.map((g) => el("li", {}, el("a", { href: `#${g.id}` }, el("b", {}, t(g.title)), el("span", {}, t(g.summary))))));
     if (!hits.length) list.append(el("li", {}, t("No guide for that yet.")));
-    say(t("{count} guides").replace("{count}", hits.length));
-  };
+    say(t("{count} guides").replace("{count}", hits.length));  
+};
   find.oninput = draw;
   show(el("h1", {}, t("Get your paperwork right the first time")),
     el("p", { className: "lead" }, t("Pick what you need. You get a list of papers to collect, files in the right size, and the official website to finish on.")),

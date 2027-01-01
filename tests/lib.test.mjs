@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
-import { applies, fit, isOld, pdf, pixels, problems, setDpi } from "../src/lib.js";
+import { applies, fit, isOld, pdf, pixels, problems, searchGuides, setDpi } from "../src/lib.js";
 
 const json = async (f) => JSON.parse(await readFile(new URL(`../guides/${f}`, import.meta.url), "utf8"));
 
@@ -60,4 +60,27 @@ test("the PDF points at its own objects", () => {
 test("a guide gets old", () => {
   assert.equal(isOld("2026-12-29", new Date("2027-03-01")), false);
   assert.equal(isOld("2026-12-29", new Date("2027-08-01")), true);
+});
+
+test("Maharashtra asks for age and medical documents independently", async () => {
+  const g = await json("income-maharashtra.json");
+  for (const minor of ["yes", "no"]) {
+    for (const medical of ["yes", "no"]) {
+      const items = g.items.filter((item) => applies(item, { minor, medical }));
+      assert.equal(items.some((item) => item.when?.minor), minor === "yes");
+      assert.equal(items.some((item) => item.when?.medical), medical === "yes");
+      assert.equal(items.filter((item) => !item.when).length, 4);
+    }
+  }
+});
+
+test("guide search finds papers and notes, ranking title matches first", async () => {
+  const tax = await json("income-tax-itr1.json");
+  const title = { title: "Form 16", summary: "", items: [] };
+  const note = { title: "Checklist", summary: "Salary", items: [{ text: "Slip", note: "Form 16" }] };
+  const guides = [tax, note, title];
+  assert.deepEqual(searchGuides(guides, "  FORM  16 "), [title, tax, note]);
+  assert.deepEqual(searchGuides([note], "salary 16"), [note]);
+  assert.deepEqual(searchGuides(guides, " "), [tax, note, title]);
+  assert.deepEqual(searchGuides(guides, "missing-term"), []);
 });
