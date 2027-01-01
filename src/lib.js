@@ -96,3 +96,20 @@ export function problems(g) {
 
 export const OLD_AFTER_DAYS = 180;
 export const isOld = (checked, today = new Date()) => (today - new Date(checked)) / 86400000 > OLD_AFTER_DAYS;
+
+/** Keep guide order within each group while putting title matches first. */
+export function searchGuides(guides, query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (text) => words.every((word) => text.includes(word));
+  const titles = [];
+  const other = [];
+  for (const guide of guides) {
+    if (matches(guide.title.toLowerCase())) {
+      titles.push(guide);
+      continue;
+    }
+    const papers = guide.items.map((item) => [item.text, item.note].join(" "));
+    if (matches([guide.title, guide.summary, ...papers].join(" ").toLowerCase())) other.push(guide);
+  }
+  return titles.concat(other);
+}
