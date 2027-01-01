@@ -62,6 +62,18 @@ test("a guide gets old", () => {
   assert.equal(isOld("2026-12-29", new Date("2027-08-01")), true);
 });
 
+test("Maharashtra asks for age and medical documents independently", async () => {
+  const g = await json("income-maharashtra.json");
+  for (const minor of ["yes", "no"]) {
+    for (const medical of ["yes", "no"]) {
+      const items = g.items.filter((item) => applies(item, { minor, medical }));
+      assert.equal(items.some((item) => item.when?.minor), minor === "yes");
+      assert.equal(items.some((item) => item.when?.medical), medical === "yes");
+      assert.equal(items.filter((item) => !item.when).length, 4);
+    }
+  }
+});
+
 test("guide search finds papers and notes, ranking title matches first", async () => {
   const tax = await json("income-tax-itr1.json");
   const title = { title: "Form 16", summary: "", items: [] };
