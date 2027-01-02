@@ -223,4 +223,26 @@ async function route() {
 }
 addEventListener("hashchange", async () => { await route(); main.focus(); });
 $(".skip").onclick = (e) => { e.preventDefault(); main.focus(); }; // the address holds the open guide
+
+const themeBtn = $("#theme");
+const scheme = matchMedia("(prefers-color-scheme: dark)");
+const savedTheme = () => { try { const t = localStorage.getItem("kaagazkit:theme"); return t === "light" || t === "dark" ? t : ""; } catch { return ""; } };
+const isDark = () => (document.documentElement.dataset.theme || (scheme.matches ? "dark" : "light")) === "dark";
+const showTheme = () => {
+  const dark = isDark();
+  themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+};
+const initTheme = savedTheme();
+if (initTheme) document.documentElement.dataset.theme = initTheme;
+showTheme();
+themeBtn.onclick = () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("kaagazkit:theme", next); } catch { /* not kept */ }
+  showTheme();
+  say(`${next === "dark" ? "Dark" : "Light"} mode`);
+};
+scheme.addEventListener("change", () => { if (!savedTheme()) showTheme(); });
+
 route();
