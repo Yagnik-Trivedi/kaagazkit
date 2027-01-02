@@ -1,0 +1,80 @@
+{
+  "title": "Apply for your first voter ID",
+  "summary": "For Indian citizens applying with Form 6 to join the voter list for the first time.",
+  "official": {
+    "name": "Election Commission of India: Voters' Service Portal",
+    "url": "https://voters.eci.gov.in/"
+  },
+  "checked": "2027-01-01",
+  "questions": [
+    {
+      "id": "age",
+      "ask": "Do you have a birth certificate, Aadhaar card, PAN card, driving licence, Class 10 or 12 certificate with your date of birth, or Indian passport?",
+      "options": {
+        "yes": "Yes",
+        "no": "No"
+      }
+    },
+    {
+      "id": "home",
+      "ask": "Do you have a proof of address that Form 6 lists? These are a utility bill, Aadhaar card, bank or post office passbook, Indian passport, land record, rent deed or sale deed.",
+      "options": {
+        "yes": "Yes, in my name or a parent's or spouse's name",
+        "no": "No"
+      }
+    }
+  ],
+  "items": [
+    {
+      "text": "One recent colour passport-size photo, 4.5 cm × 3.5 cm",
+      "note": "White background, not signed, eyes open, full face from the front with both edges of the face visible.",
+      "source": "https://voterportal.eci.gov.in/guidelines/Form-6_en.pdf"
+    },
+    {
+      "text": "Self-attested copy of one proof of date of birth",
+      "note": "Birth certificate from the municipal or registration authority, Aadhaar card, PAN card, driving licence, Class 10 or 12 certificate (CBSE, ICSE or state board) if it shows your date of birth, or Indian passport.",
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "when": {
+        "age": "yes"
+      }
+    },
+    {
+      "text": "Another document that supports your age",
+      "note": "Write its name on the form. You will have to appear in person before the registration officer for checking.",
+      "source": "https://voterportal.eci.gov.in/guidelines/Form-6_en.pdf",
+      "when": {
+        "age": "no"
+      }
+    },
+    {
+      "text": "Self-attested copy of one proof of address",
+      "note": "Water, electricity or gas bill for the address (at least 1 year), Aadhaar card, passbook of a nationalised or scheduled bank or post office, Indian passport, land record, registered rent deed or registered sale deed. It can be in your name or a parent's or spouse's. An adult child's also counts if they are already a voter at that address.",
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "when": {
+        "home": "yes"
+      }
+    },
+    {
+      "text": "Another document that shows where you live",
+      "note": "Write its name on the form. If you have none of the listed proofs, an officer must check your address in person.",
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "when": {
+        "home": "no"
+      }
+    },
+    {
+      "text": "Your Aadhaar number, if you have one",
+      "note": "Form 6 asks for the number, or for a tick saying you do not have one. Enter it only on the official form. Never type it into this tool.",
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf"
+    }
+  ],
+  "steps": [
+    "Fill in Form 6 on the Voters' Service Portal.",
+    "Give your signature or left-hand thumb impression on the declaration.",
+    "Keep the acknowledgement number. You can use it to check your application."
+  ],
+  "warnings": [
+    "Apply only if your name is not already on the voter list of any constituency.",
+    "A false statement in the declaration can be punished with up to one year in prison, a fine or both."
+  ]
+}
