@@ -30,3 +30,14 @@ Add the file name, without `.json`, to `guides/index.json` and run `npm test`. I
 ## Checking a guide
 
 Open each source, compare it with the guide, and write in the pull request which pages you opened and when. After 180 days the page itself tells people that a guide is old. To renew one, compare everything again and change `checked`. Never change only the date.
+
+## When an official page changes
+
+A scheduled action visits every `source` in the guides, one at a time. On Monday it compares each page with the last known version. On Tuesday it opens only those that looked different, and if the difference is still there, it opens an issue with the page, the papers that use it and a few of the new lines. It never edits a guide.
+
+- **It can be wrong.** A banner that stays for two days looks like a change. If no rule changed, close the issue.
+- **PDFs** are compared as a file, so the issue only says that one was replaced.
+- **Pages it can't open** for two weeks go on one shared issue, to check by hand. It follows `robots.txt` and does not work around a block. If a website's `robots.txt` is broken, it stays away for 30 days first.
+- **What it remembers** are fingerprints of the lines, not the text, on the `source-check` branch. Delete that branch to start again.
+
+Maintainers can start it under Actions > Check sources. To try it without writing anything on GitHub, run `node tools/check-sources.mjs fingerprints.json`. It visits the real websites, so don't run it often.
