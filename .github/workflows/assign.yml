@@ -1,0 +1,57 @@
+# A comment that starts with /assign gives a free Easy issue to the person who wrote it.
+# The same file is in all four SWoC projects: change all four together.
+name: Assign
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+# ponytail: one run per issue. Two comments in two issues at the same second could pass the limit of three.
+concurrency:
+  group: assign-${{ github.event.issue.number }}
+jobs:
+  assign:
+    if: >-
+      !github.event.issue.pull_request && github.event.issue.state == 'open' &&
+      github.event.comment.user.type == 'User' && startsWith(github.event.comment.body, '/assign')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          WHO: ${{ github.event.comment.user.login }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          [[ "$BODY" =~ ^/assign([[:space:]]|$) ]] || exit 0
+          say() { gh api "repos/$REPO/issues/$ISSUE/comments" -f body="Hi @$WHO, $1" --silent; }
+          read_issue() { gh api "repos/$REPO/issues/$ISSUE" --jq "$1"; }
+
+          labels=$(read_issue '[.labels[].name] | join(",")')
+          [[ ",$labels," == *,SWoC27,* && ",$labels," =~ ,(Easy|Medium|Hard), ]] || exit 0
+          holders=$(read_issue '[.assignees[].login] | join(",")')
+          [[ ",$holders," != *",$WHO,"* ]] || exit 0
+          if [[ -n "$holders" ]]; then
+            say "someone is already working on this one. Please pick an open issue without an assignee."
+            exit 0
+          fi
+          if [[ ",$labels," != *,Easy,* ]]; then
+            say "\`/assign\` is only for \`Easy\` issues. For this one, please write two or three lines on how you'd do it, or send a preview if it is about a new design. @Yagnik-Trivedi looks at it and then assigns the issue."
+            exit 0
+          fi
+          held=0
+          for project in documind SiteTailor kaagazkit The-Privacy-Toolkit; do
+            n=$(gh api "repos/Yagnik-Trivedi/$project/issues?state=open&assignee=$WHO&per_page=100" --jq '[.[] | select(.pull_request == null)] | length')
+            held=$((held + n))
+          done
+          if ((held >= 3)); then
+            say "you already have $held open issues in the four SWoC projects, and three is the limit. Please finish one first."
+            exit 0
+          fi
+          gh api "repos/$REPO/issues/$ISSUE/assignees" -f "assignees[]=$WHO" --silent
+          [[ ",$(read_issue '[.assignees[].login] | join(",")')," == *",$WHO,"* ]] # GitHub ignores a failed assignment without an error
+          say "it's yours. Please read CONTRIBUTING.md before you start, and write here if you get stuck. Without news for seven days, it becomes free again."
