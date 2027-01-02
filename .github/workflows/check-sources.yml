@@ -1,0 +1,45 @@
+# Opens an issue when an official page behind a guide may have changed. See docs/writing-a-guide.md.
+# It can write to this repository, so it starts only on a schedule or by hand, never from a pull request.
+name: Check sources
+on:
+  schedule:
+    - cron: "23 4 * * 1" # Monday: every page
+    - cron: "23 4 * * 2" # Tuesday: only the pages that looked different
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: check-sources
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # only for the source-check branch, which keeps the fingerprints
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Get the last fingerprints
+        run: |
+          branch=$(git ls-remote --heads origin refs/heads/source-check)
+          if [[ -n "$branch" ]]; then
+            git fetch --depth 1 origin refs/heads/source-check
+            git worktree add --detach "$RUNNER_TEMP/state" FETCH_HEAD
+          else
+            git worktree add --orphan -b source-check "$RUNNER_TEMP/state"
+          fi
+      - name: Look at the official pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SECOND_LOOK: ${{ github.event.schedule == '23 4 * * 2' && '--second-look' || '' }}
+        run: node tools/check-sources.mjs "$RUNNER_TEMP/state/fingerprints.json" $SECOND_LOOK
+      - name: Keep the new fingerprints
+        if: ${{ !cancelled() }}
+        run: |
+          cd "$RUNNER_TEMP/state"
+          git add --all
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Fingerprints of the official pages"
+          git push origin HEAD:refs/heads/source-check
