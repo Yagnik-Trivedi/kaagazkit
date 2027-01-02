@@ -7,6 +7,37 @@ header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-top: 18px; padding-bottom: 14px; border-bottom: 3px solid var(--blue); }
 header p { margin: 0; font-size: 16px; color: var(--soft); }
 .mark { font-size: 24px; font-weight: 800; color: var(--blue); text-decoration: none; }
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.language-picker select {
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.language-picker select:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .language-picker {
+    margin-left: auto;
+  }
+}
 main { padding-top: 32px; padding-bottom: 64px; }
 main:focus { outline: none; }
 footer { border-top: 1px solid var(--rule); padding-top: 12px; padding-bottom: 40px; font-size: 16px; color: var(--soft); }
@@ -46,4 +77,4 @@ button, .button { display: inline-block; min-height: 48px; font: inherit; font-w
 button:disabled { opacity: .6; }
 canvas { display: block; max-width: min(100%, 320px); height: auto; border: 1px solid var(--rule); }
 canvas[width="1"] { display: none; }
-@media print { header p, footer, .print, .button, .skip, fieldset { display: none; } }
+@media print { header p, footer, .print, .button, .skip, .language-picker, fieldset { display: none; } }
