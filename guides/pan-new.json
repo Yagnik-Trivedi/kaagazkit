@@ -4,7 +4,7 @@
   "official": { "name": "Income Tax Department: PAN", "url": "https://www.incometaxindia.gov.in/pan" },
   "checked": "2026-12-29",
   "questions": [
-    { "id": "way", "ask": "How will you give your documents?", "options": { "ekyc": "Aadhaar e-KYC and e-Sign, without scans", "scan": "Upload scans" } },
+    { "id": "way", "ask": "How will you give your documents?", "options": { "ekyc": "Aadhaar e-KYC and e-Sign, without scans", "scan": "Upload scans using Protean's DSC method" } },
     { "id": "born", "ask": "When were you born?", "options": { "before": "Before 1 October 2023", "after": "On or after 1 October 2023" } }
   ],
   "items": [
@@ -12,16 +12,17 @@
     { "text": "Birth certificate from the municipal or birth registration authority", "note": "For people born on or after 1 October 2023.", "source": "https://wmstatic-prd.incometaxindia.gov.in/documents/d/guest/annex-g-document-table", "when": { "born": "after" } },
     { "text": "Scan of your photo", "source": "https://tin.tin.proteantech.in/pan/InstructionDSC.html", "when": { "way": "scan" }, "file": "photo" },
     { "text": "Scan of your signature", "source": "https://tin.tin.proteantech.in/pan/InstructionDSC.html", "when": { "way": "scan" }, "file": "signature" },
-    { "text": "Scans of your proofs, in black and white", "source": "https://tin.tin.proteantech.in/pan/InstructionDSC.html", "when": { "way": "scan" }, "file": "documents" }
+    { "text": "Black-and-white scans of your supporting documents", "note": "Protean's DSC instructions specify PDF/A or JPEG. Check that your files meet the required format before uploading.", "source": "https://tin.tin.proteantech.in/pan/InstructionDSC.html", "when": { "way": "scan" }, "file": "documents" }
   ],
   "steps": [
     "Use Form 93, which is for individuals who are citizens of India. It replaced Form 49A.",
-    "Apply on the website of Protean or UTIITSL, both linked from the Income Tax Department's PAN page. These limits are Protean's; UTIITSL has its own.",
+    "Apply through Protean or UTIITSL using the links on the Income Tax Department's PAN page. The scan specifications in this guide apply to Protean's DSC method.",
     "Check every detail before the final step. Incomplete applications are treated as invalid."
   ],
-  "warnings": ["If you already have a PAN, do not apply for another. Use the form for changes or corrections."],
+  "warnings": ["If you already have a PAN, do not apply for another. Use the form for changes or corrections.",
+  "This guide's PDF tool creates standard PDF files, not PDF/A-compliant files. Check the required file format on the official application website before uploading."],
   "files": {
-    "photo": { "label": "PAN photo (Protean)", "kind": "image", "widthCm": 2.5, "heightCm": 3.5, "dpi": 200, "maxKB": 20, "note": "This limit is from Protean's page for applications signed with a digital signature. Another Protean page allows up to 50 KB. A file under 20 KB fits both." },
+    "photo": { "label": "PAN photo (Protean)", "kind": "image", "widthCm": 2.5, "heightCm": 3.5, "dpi": 200, "maxKB": 20, "note": "These specifications apply to Protean's DSC-based PAN applications." },
     "signature": { "label": "PAN signature (Protean)", "kind": "image", "widthCm": 4.5, "heightCm": 2, "dpi": 200, "maxKB": 10 },
     "documents": { "label": "PAN documents (Protean)", "kind": "pdf", "dpi": 200, "maxKBPerPage": 300, "grey": true }
   }
